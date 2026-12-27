@@ -4,7 +4,7 @@
 
 Small, good-looking recordings straight out of OBS. This add-on records your screen as H.265 with [GPU265](https://github.com/LunarWerxs/GPU265), the encoder that does its thinking on your graphics card instead of your processor. For recording to a file, not for streaming.
 
-**[Windows](https://github.com/LunarWerxs/gpu265-obs/releases/latest/download/gpu265-obs-windows-x64.zip)** · **[Linux](https://github.com/LunarWerxs/gpu265-obs/releases/latest/download/gpu265-obs-linux-x64.tar.gz)** · [Put it in](#put-it-in)
+**[Windows](https://github.com/LunarWerxs/gpu265-obs/releases/latest/download/gpu265-obs-windows-x64.zip)** · **[Linux](https://github.com/LunarWerxs/gpu265-obs/releases/latest/download/gpu265-obs-linux-x64.tar.gz)** · [Website](https://gpu265.lunarwerx.com/obs/) · [Put it in](#put-it-in)
 
 ## You need
 
