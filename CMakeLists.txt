@@ -1,0 +1,20 @@
+# The GPU265 add-on for OBS Studio. Linux: libobs-dev, then cmake -B build && cmake --build build.
+# Windows: give the OBS sources and an obs.lib made from obs.dll (build_windows.sh does both).
+cmake_minimum_required(VERSION 3.22)
+project(gpu265-obs VERSION 1.0.0 LANGUAGES C)
+add_library(gpu265-obs MODULE gpu265-obs.c)
+set_target_properties(gpu265-obs PROPERTIES PREFIX "" C_STANDARD 11 C_VISIBILITY_PRESET hidden)
+# gpu265.h: beside this file in the published sources, in the encoder's tree otherwise
+target_include_directories(gpu265-obs PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/../native/src/api)
+if(OBS_SOURCES AND OBS_LIB)
+    target_include_directories(gpu265-obs PRIVATE ${OBS_SOURCES}/libobs)
+    target_link_libraries(gpu265-obs PRIVATE ${OBS_LIB})
+else()
+    find_package(libobs REQUIRED)
+    target_link_libraries(gpu265-obs PRIVATE OBS::libobs)
+endif()
+if(MSVC)
+    target_compile_options(gpu265-obs PRIVATE /W4)
+else()
+    target_compile_options(gpu265-obs PRIVATE -Wall -Wextra)
+endif()
